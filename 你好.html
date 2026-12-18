@@ -334,6 +334,14 @@ NexT.utils.getScript('//unpkg.com/valine/dist/Valine.min.js', () => {
 }, window.Valine);
 </script>
 
+<style>
+.cms-comments .vwrap{border:1px solid #e8ebf0 !important;border-radius:12px !important;box-shadow:0 6px 20px rgba(0,0,0,.04);}
+.cms-comments .vheader{display:none !important;}
+.cms-comments .vedit{padding:10px 12px !important;min-height:100px;}
+.cms-comments .vbtn{border-radius:8px !important;padding:6px 16px !important;}
+.cms-comments .vcard{padding:10px 0 !important;}
+.cms-comments .vnick{color:#555 !important;}
+</style>
 <script>
 (function(){
   function loadValine(cb){
@@ -354,9 +362,10 @@ NexT.utils.getScript('//unpkg.com/valine/dist/Valine.min.js', () => {
         el:'#'+box.id,
         appId:'lfWAgTHAkas4Rjvw3WEfre7e-gzGzoHsz',
         appKey:'QcnPNOd2jXJRkQ1tF9BBRiFH',
-        placeholder:'写下你的评论（可匿名）',
-        avatar:'mp',
-        meta:['nick'],
+        placeholder:'欢迎留言评论...',
+        avatar:'hide',
+        meta:[],
+        requiredFields:[],
         pageSize:10,
         visitor:false,
         lang:'zh-cn',

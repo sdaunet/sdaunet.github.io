@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>山东农业大学论坛</title>
+  <link href="https://sdaunet.github.io/atom.xml" rel="self"/>
+  <link href="https://sdaunet.github.io/"/>
+  <updated>2026-12-18T21:44:20Z</updated>
+  <id>https://sdaunet.github.io/</id>
+  <author><name>SDAU.NET</name></author>
+  <entry>
+    <title>山东农业大学论坛</title>
+    <link href="https://sdaunet.github.io/山东农业大学论坛.html"/>
+    <id>https://sdaunet.github.io/山东农业大学论坛.html</id>
+    <updated>2026-12-18T20:55:41Z</updated>
+    <summary>山东农业大学论坛</summary>
+  </entry>
+  <entry>
+    <title>山东农业大学论坛教育线路</title>
+    <link href="https://sdaunet.github.io/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E8%AE%B0%E5%BF%86%E4%B9%8B%E8%83%96%E5%A6%9E/"/>
+    <id>https://sdaunet.github.io/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E8%AE%B0%E5%BF%86%E4%B9%8B%E8%83%96%E5%A6%9E/</id>
+    <updated>2022-09-05T00:00:00Z</updated>
+    <summary>山东农业大学论坛教育线路</summary>
+  </entry>
+  <entry>
+    <title>山农大网络回忆2</title>
+    <link href="https://sdaunet.github.io/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%862/"/>
+    <id>https://sdaunet.github.io/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%862/</id>
+    <updated>2019-12-05T00:00:00Z</updated>
+    <summary>山农大网络回忆2</summary>
+  </entry>
+  <entry>
+    <title>山农大的网络回忆</title>
+    <link href="https://sdaunet.github.io/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%9A%84%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%86/"/>
+    <id>https://sdaunet.github.io/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%9A%84%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%86/</id>
+    <updated>2019-12-05T00:00:00Z</updated>
+    <summary>山农大的网络回忆</summary>
+  </entry>
+  <entry>
+    <title>山东农业大学趣事2</title>
+    <link href="https://sdaunet.github.io/2019/12/03/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B2/"/>
+    <id>https://sdaunet.github.io/2019/12/03/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B2/</id>
+    <updated>2019-12-03T00:00:00Z</updated>
+    <summary>山东农业大学趣事2</summary>
+  </entry>
+  <entry>
+    <title>山东农业大学趣事</title>
+    <link href="https://sdaunet.github.io/2019/12/02/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B/"/>
+    <id>https://sdaunet.github.io/2019/12/02/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B/</id>
+    <updated>2019-12-02T00:00:00Z</updated>
+    <summary>山东农业大学趣事</summary>
+  </entry>
+  <entry>
+    <title>山东农业大学记事</title>
+    <link href="https://sdaunet.github.io/2019/11/21/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%AE%B0%E4%BA%8B/"/>
+    <id>https://sdaunet.github.io/2019/11/21/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%AE%B0%E4%BA%8B/</id>
+    <updated>2019-11-21T00:00:00Z</updated>
+    <summary>山东农业大学记事</summary>
+  </entry>
+  <entry>
+    <title>Hello World</title>
+    <link href="https://sdaunet.github.io/2019/11/20/hello-world/"/>
+    <id>https://sdaunet.github.io/2019/11/20/hello-world/</id>
+    <updated>2019-11-20T00:00:00Z</updated>
+    <summary>Hello World</summary>
+  </entry>
+</feed>

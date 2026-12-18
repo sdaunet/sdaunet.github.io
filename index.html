@@ -1,31 +1,797 @@
-﻿<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的网站 - 我的网站</title>
-<style>
-:root{--bg:#f6f8fb;--card:#fff;--line:#e3e8ef;--text:#222;--muted:#777;--accent:#1f6feb}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.75}
-.wrap{max-width:960px;margin:0 auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-.brand{font-size:24px;font-weight:700;color:var(--text);text-decoration:none}
-nav a{margin-left:14px;color:var(--accent);text-decoration:none}
-nav a:hover{text-decoration:underline}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
-h1.post-title{margin:0 0 8px;font-size:30px}
-.meta{color:var(--muted);font-size:14px;margin-bottom:16px}
-.content img{max-width:100%}
-.content pre{background:#f4f6f9;padding:14px;border-radius:8px;overflow:auto}
-.content code{background:#f4f6f9;padding:2px 5px;border-radius:4px}
-.content blockquote{border-left:4px solid #cfd8e6;margin:12px 0;padding:6px 14px;color:#555;background:#fafbfd}
-.list-item{padding:14px 0;border-bottom:1px solid var(--line)}
-.list-item:last-child{border-bottom:none}
-.list-item h2{margin:0 0 6px;font-size:21px}
-.list-item a{color:var(--accent);text-decoration:none}
-a{color:var(--accent)}
-.comment{border-top:1px solid var(--line);padding:12px 0}
-.comment .meta{color:var(--muted);font-size:13px;margin-bottom:4px}
-.btn{display:inline-block;padding:9px 16px;border-radius:8px;border:1px solid #cfd8e6;background:#fff;color:#333;cursor:pointer;text-decoration:none}
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-input,textarea{width:100%;padding:10px;border:1px solid #cfd8e6;border-radius:8px;font:inherit;box-sizing:border-box}
-textarea{min-height:120px}
-.muted{color:var(--muted);font-size:14px}
-@media(max-width:700px){.wrap{padding:12px}h1.post-title{font-size:24px}}
-</style></head><body><div class="wrap"><header><div><a class="brand" href="index.html">我的网站</a><div class="muted">Markdown 文章 / 留言</div></div><nav><a href="index.html">首页</a><a href="https://github.com/sdaunet/sdaunet.github.io" target="_blank" rel="noopener">GitHub</a></nav></header><section class="card"><h1 style="margin-top:0">最新文章</h1><article class="list-item"><h2><a href="11.html">11</a></h2><div class="meta">更新时间：2026-12-18 22:40:46</div><p style="margin:8px 0 0 0;color:#444">111</p><p style="margin-top:10px"><a class="btn" href="11.html">查看文章</a> <a class="btn primary" href="https://github.com/sdaunet/sdaunet.github.io/edit/master/11.html" target="_blank" rel="noopener">单独编辑</a></p></article><article class="list-item"><h2><a href="测试.html">测试</a></h2><div class="meta">更新时间：2026-12-18 21:38:00</div><p style="margin:8px 0 0 0;color:#444">如题</p><p style="margin-top:10px"><a class="btn" href="测试.html">查看文章</a> <a class="btn primary" href="https://github.com/sdaunet/sdaunet.github.io/edit/master/%E6%B5%8B%E8%AF%95.html" target="_blank" rel="noopener">单独编辑</a></p></article></section></div></body></html>
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 4.0.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+  <link rel="alternate" href="/atom.xml" title="山东农业大学论坛" type="application/atom+xml">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/font-awesome.min.css">
+
+
+<script id="hexo-configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '/',
+    scheme: 'Gemini',
+    version: '7.5.0',
+    exturl: false,
+    sidebar: {"position":"left","display":"post","offset":12,"onmobile":false},
+    copycode: {"enable":false,"show_result":false,"style":null},
+    back2top: {"enable":true,"sidebar":false,"scrollpercent":false},
+    bookmark: {"enable":false,"color":"#222","save":"auto"},
+    fancybox: false,
+    mediumzoom: false,
+    lazyload: false,
+    pangu: false,
+    algolia: {
+      appID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    },
+    localsearch: {"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},
+    path: '',
+    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
+    sidebarPadding: 40
+  };
+</script>
+
+  <meta name="description" content="山东农业大学论坛">
+<meta name="keywords" content="sdau.net">
+<meta property="og:type" content="website">
+<meta property="og:title" content="山东农业大学论坛">
+<meta property="og:url" content="http:&#x2F;&#x2F;yoursite.com&#x2F;index.html">
+<meta property="og:site_name" content="山东农业大学论坛">
+<meta property="og:description" content="山东农业大学论坛">
+<meta property="og:locale" content="zh-CN">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="http://sdau.net/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome: true,
+    isPost: false,
+    isPage: false,
+    isArchive: false
+  };
+</script>
+
+  <title>山东农业大学论坛</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-meta">
+
+    <div>
+      <a href="/" class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">山东农业大学论坛</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+        <p class="site-subtitle">www.sdau.net</p>
+  </div>
+
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+</div>
+
+
+<nav class="site-nav">
+  
+  <ul id="menu" class="menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-fw fa-home"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="http://web.sdau.net" rel="section"><i class="fa fa-fw fa-archive"></i>论坛</a>
+
+  </li>
+  </ul>
+
+</nav>
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content">
+            
+
+  <div class="posts-expand">
+<article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN" data-edit-path="11.html"><link itemprop="mainEntityOfPage" href="/11.html"><span hidden itemprop="author" itemscope itemtype="http://schema.org/Person"><meta itemprop="image" content="/images/avatar.gif"><meta itemprop="name" content="SDAU.NET"><meta itemprop="description" content="山东农业大学论坛"></span><span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization"><meta itemprop="name" content="山东农业大学论坛"></span><header class="post-header"><h1 class="post-title" itemprop="name headline"><a href="11.html" itemprop="url">11</a></h1><div class="post-meta"><span class="post-meta-item"><span class="post-meta-item-icon"><i class="fa fa-calendar-o"></i></span><span class="post-meta-item-text">发表于</span><time title="更新时间：2026-12-18 22:40:46" itemprop="dateCreated datePublished" datetime="2026-12-18 22:40:46">2026-12-18 22:40:46</time></span></div></header><div class="post-body" itemprop="articleBody"><p>111</p>
+</div><footer class="post-footer"><div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/11.html#L169" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div></footer></article><article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN" data-edit-path="测试.html"><link itemprop="mainEntityOfPage" href="/测试.html"><span hidden itemprop="author" itemscope itemtype="http://schema.org/Person"><meta itemprop="image" content="/images/avatar.gif"><meta itemprop="name" content="SDAU.NET"><meta itemprop="description" content="山东农业大学论坛"></span><span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization"><meta itemprop="name" content="山东农业大学论坛"></span><header class="post-header"><h1 class="post-title" itemprop="name headline"><a href="测试.html" itemprop="url">测试</a></h1><div class="post-meta"><span class="post-meta-item"><span class="post-meta-item-icon"><i class="fa fa-calendar-o"></i></span><span class="post-meta-item-text">发表于</span><time title="更新时间：2026-12-18 21:38:00" itemprop="dateCreated datePublished" datetime="2026-12-18 21:38:00">2026-12-18 21:38:00</time></span></div></header><div class="post-body" itemprop="articleBody"><p>如题</p>
+</div><footer class="post-footer"><div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/%E6%B5%8B%E8%AF%95.html#L170" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div></footer></article>
+        
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E8%AE%B0%E5%BF%86%E4%B9%8B%E8%83%96%E5%A6%9E/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="SDAU.NET">
+      <meta itemprop="description" content="山东农业大学论坛">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="山东农业大学论坛">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          
+            <a href="http://www.asp.pub:10538/" itemprop="url">山东农业大学论坛教育线路</a>
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2019-12-05 20:57:39 / 修改时间：21:00:57" itemprop="dateCreated datePublished" datetime="2019-12-05T20:57:39+08:00">2022-9-05</time>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="fa fa-comment-o"></i>
+      </span>
+      <span class="post-meta-item-text">Valine：</span>
+    
+    <a title="valine" href="/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E8%AE%B0%E5%BF%86%E4%B9%8B%E8%83%96%E5%A6%9E/#comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E8%AE%B0%E5%BF%86%E4%B9%8B%E8%83%96%E5%A6%9E/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>友情提示：如果不能访问，请联系微信： <a href="/images/weixin.jpg">NBA536</a></p>
+          <p><strong>论坛网址：<a href="http://www.asp.pub:10538/" target="new">http://www.asp.pub</a></strong><a href="http://www.asp.pub:10538/" target="new"></a></p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/index.html#L175" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+        
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%862/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="SDAU.NET">
+      <meta itemprop="description" content="山东农业大学论坛">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="山东农业大学论坛">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          
+            <a href="/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%862/" class="post-title-link" itemprop="url">山农大网络回忆2</a>
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2019-12-05 19:19:36 / 修改时间：19:31:49" itemprop="dateCreated datePublished" datetime="2019-12-05T19:19:36+08:00">2019-12-05</time>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="fa fa-comment-o"></i>
+      </span>
+      <span class="post-meta-item-text">Valine：</span>
+    
+    <a title="valine" href="/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%862/#comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%862/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>最开始上网，山农大有个聊天室，后来也关了，之后出现了论坛，包括本站现在的域名sdau.net,当时也是山农大论坛，那时候上清华bbs还可以用telnet，刚试了一下已经打不开了，C:\Users\SWG&gt;Telnet bbs.tsinghua.edu.cn<br>正在连接bbs.tsinghua.edu.cn…无法打开到主机的连接。 在端口 23: 连接失败。<br>不过有些大学的还以登录的，比方中科大。欢迎光临瀚海星云 [bbs.ustc.edu.cn] 。<br>一开始大家都用网易163的免费空间netease，两边有难看的广告条，还有淄博信息港533.net，还有个51aj我要安家，再后来南校有个哥们叫什王X还是什么来？，搞了个南来的风，也用过那边的电脑做服务器，时间不长就关了。后来就是在西部数码那些收费的了，在图书馆的电脑爱好者看到的小站火狐，也用了很久。</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/index.html#L249" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+        
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%9A%84%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%86/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="SDAU.NET">
+      <meta itemprop="description" content="山东农业大学论坛">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="山东农业大学论坛">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          
+            <a href="/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%9A%84%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%86/" class="post-title-link" itemprop="url">山农大的网络回忆</a>
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2019-12-05 19:10:17 / 修改时间：19:19:10" itemprop="dateCreated datePublished" datetime="2019-12-05T19:10:17+08:00">2019-12-05</time>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="fa fa-comment-o"></i>
+      </span>
+      <span class="post-meta-item-text">Valine：</span>
+    
+    <a title="valine" href="/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%9A%84%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%86/#comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2019/12/05/%E5%B1%B1%E5%86%9C%E5%A4%A7%E7%9A%84%E7%BD%91%E7%BB%9C%E5%9B%9E%E5%BF%86/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>2004年到2006年之间，是我网瘾最大的时候，除了谈恋爱，大部分是在图书馆看计算机书或电子阅览室上网，那时候个人网站刚刚兴起，天天迷离其中，做网站成了上网的一大部分内容，也成了零花钱的主要收入，一般的企业网站收费500到1000块，一两天就能完成，如果耐下心来做，当时作为学生来说也是一笔不小的收入，不过那时候还是倾向于学习知识，做完一两个够花就完事了，直到现在十几年过去了，才发现当时按着自己的兴趣走是对的，这些基础为我后来的工作提供了很多便利。</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/index.html#L322" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+        
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/12/03/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B2/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="SDAU.NET">
+      <meta itemprop="description" content="山东农业大学论坛">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="山东农业大学论坛">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          
+            <a href="/2019/12/03/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B2/" class="post-title-link" itemprop="url">山东农业大学趣事2</a>
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2019-12-03 23:27:45 / 修改时间：23:35:53" itemprop="dateCreated datePublished" datetime="2019-12-03T23:27:45+08:00">2019-12-03</time>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="fa fa-comment-o"></i>
+      </span>
+      <span class="post-meta-item-text">Valine：</span>
+    
+    <a title="valine" href="/2019/12/03/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B2/#comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2019/12/03/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B2/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>山农大本部北门有个菜市场，可以买点水果啥的，南校有个卖苹果的小伙子人称“甩哥”，天天喊甩了甩了，称都是缺斤少两，哈哈。本部的食堂叫大学食府？吃了那么久的1.5元土豆丝和豆芽，改善生活就是去2楼吃4块还是6块钱的里脊砂锅，还有5N教学楼门口那个学一食堂，门口南京油饼，还有蛋糕豆浆早餐，还有煮方便面的窗口，外面有个多和馅饼。大半夜的回想吃的搞得我也饿了。吃点去。</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/index.html#L395" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+        
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/12/02/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="SDAU.NET">
+      <meta itemprop="description" content="山东农业大学论坛">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="山东农业大学论坛">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          
+            <a href="/2019/12/02/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B/" class="post-title-link" itemprop="url">山东农业大学趣事</a>
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2019-12-02 21:11:42 / 修改时间：21:17:14" itemprop="dateCreated datePublished" datetime="2019-12-02T21:11:42+08:00">2019-12-02</time>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="fa fa-comment-o"></i>
+      </span>
+      <span class="post-meta-item-text">Valine：</span>
+    
+    <a title="valine" href="/2019/12/02/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B/#comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2019/12/02/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%B6%A3%E4%BA%8B/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>在山东农业大学周末，喜欢一起去爬泰山，或者去泰山医学院看人体标本，或者去舞会学跳舞，最多的还是在文理大楼电子阅览室上网，那时候用的金盾管理系统，用学号登录，前台刷卡的小哥哥小姐姐可以在主机电脑上随意点开别人电脑看你在干什么，那时候有冰河木马，也可以查询别人的QQ，比方看到一个PLMM的机器号码，就可以查询的到，那个软件好像是叫“QQ第六感”，也有扫描局域网账号密码的，邮箱账号一大把，那个年代安全性是极差的，在没我们眼里都没隐私可言。</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/index.html#L468" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+        
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/11/21/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%AE%B0%E4%BA%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="SDAU.NET">
+      <meta itemprop="description" content="山东农业大学论坛">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="山东农业大学论坛">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          
+            <a href="/2019/11/21/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%AE%B0%E4%BA%8B/" class="post-title-link" itemprop="url">山东农业大学记事</a>
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2019-11-21 22:22:56 / 修改时间：22:24:51" itemprop="dateCreated datePublished" datetime="2019-11-21T22:22:56+08:00">2019-11-21</time>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="fa fa-comment-o"></i>
+      </span>
+      <span class="post-meta-item-text">Valine：</span>
+    
+    <a title="valine" href="/2019/11/21/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%AE%B0%E4%BA%8B/#comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2019/11/21/%E5%B1%B1%E4%B8%9C%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E8%AE%B0%E4%BA%8B/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <p>2003年就读于山东农业大学林学院，前两年在校本部，后两年去了南校区，4年生活都是丰富多彩，很想回去看看，可惜没有时间。</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/index.html#L541" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+        
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block home" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2019/11/20/hello-world/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="SDAU.NET">
+      <meta itemprop="description" content="山东农业大学论坛">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+
+      <meta itemprop="name" content="山东农业大学论坛">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">&nbsp;</h1>
+      </header>
+      <div class="post-body" itemprop="articleBody">
+
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div style="margin-top:12px"><a href="https://github.com/sdaunet/sdaunet.github.io/edit/master/index.html#L614" target="_blank" rel="noopener" style="color:#1f6feb">单独编辑</a></div>
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+  </div>
+
+  
+
+
+
+          </div>
+          
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">SDAU.NET</p>
+  <div class="site-description" itemprop="description">山东农业大学论坛</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">7</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+  </nav>
+</div>
+  <div class="feed-link motion-element">
+    <a href="/atom.xml" rel="alternate">
+      <i class="fa fa-rss"></i>RSS
+    </a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2019</span>
+  <span class="with-love">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">SDAU.NET</span>
+</div>
+  <div class="powered-by">由 <a href="https://sdau.net/" class="theme-link" rel="noopener" target="_blank">sdau</a> 强力驱动
+  
+  </div>
+  <span class="post-meta-divider">|</span>
+  <div class="theme-info">
+      <a href="/images/weixin.jpg">Email:7mmm@sina.com -Wechat:NBA536</a>
+  
+  </div>
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+<script src="/js/utils.js"></script><script src="/js/motion.js"></script>
+<script src="/js/schemes/pisces.js"></script>
+<script src="/js/next-boot.js"></script>
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+
+
+</body>
+</html>

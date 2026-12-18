@@ -336,32 +336,37 @@ NexT.utils.getScript('//unpkg.com/valine/dist/Valine.min.js', () => {
 
 <script>
 (function(){
-  function esc(s){return (s||'').replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;','\'':'&#39;'}[c];});}
-  function key(id){return 'cms_comments_'+id;}
-  function load(id){try{return JSON.parse(localStorage.getItem(key(id))||'[]');}catch(e){return [];}}
-  function save(id,list){localStorage.setItem(key(id), JSON.stringify(list));}
-  function render(box){
-    var id=box.getAttribute('data-post-id')||'post';
-    var list=load(id);
-    var html='<div style=\"margin:8px 0\">';
-    for(var i=0;i<list.length;i++){var c=list[i]; html+='<div style=\"padding:8px 0;border-bottom:1px dashed #eee\"><div style=\"color:#777;font-size:13px\"><strong>'+esc(c.name||'匿名')+'</strong> · '+esc(c.time||'')+'</div><div>'+esc(c.content||'').replace(/\n/g,'<br>')+'</div></div>'; }
-    html+='</div>';
-    html+='<div style=\"margin-top:10px\"><input class=\"cms-name\" placeholder=\"昵称（可不填，默认匿名）\" style=\"width:100%;max-width:320px;padding:8px;border:1px solid #ddd;border-radius:6px;margin-bottom:8px;display:block\">';
-    html+='<textarea class=\"cms-content\" placeholder=\"写下评论...\" style=\"width:100%;min-height:80px;padding:8px;border:1px solid #ddd;border-radius:6px;display:block\"></textarea>';
-    html+='<div style=\"margin-top:8px\"><button class=\"cms-submit\" style=\"padding:8px 14px;border:0;background:#1677ff;color:#fff;border-radius:6px;cursor:pointer\">匿名评论</button> <span class=\"cms-tip\" style=\"color:#888;font-size:12px\"></span></div></div>';
-    box.innerHTML=html;
-    box.querySelector('.cms-submit').onclick=function(){
-      var name=box.querySelector('.cms-name').value.trim()||'匿名';
-      var content=box.querySelector('.cms-content').value.trim();
-      var tip=box.querySelector('.cms-tip');
-      if(!content){tip.textContent='请输入评论内容';return;}
-      list.push({name:name,content:content,time:new Date().toLocaleString()});
-      save(id,list);
-      render(box);
-    };
+  function loadValine(cb){
+    if(window.Valine){cb();return;}
+    var s=document.createElement('script');
+    s.src='https://unpkg.com/valine/dist/Valine.min.js';
+    s.onload=cb;
+    document.body.appendChild(s);
   }
-  var boxes=document.querySelectorAll('.cms-comments');
-  for(var i=0;i<boxes.length;i++) render(boxes[i]);
+  function init(){
+    var boxes=document.querySelectorAll('.cms-comments');
+    for(var i=0;i<boxes.length;i++){
+      var box=boxes[i];
+      var id=box.getAttribute('data-post-id')||('post-'+i);
+      box.id='vcomments-'+i;
+      box.innerHTML='';
+      new Valine({
+        el:'#'+box.id,
+        appId:'lfWAgTHAkas4Rjvw3WEfre7e-gzGzoHsz',
+        appKey:'QcnPNOd2jXJRkQ1tF9BBRiFH',
+        placeholder:'写下你的评论（可匿名）',
+        avatar:'mp',
+        meta:['nick'],
+        pageSize:10,
+        visitor:false,
+        lang:'zh-cn',
+        path:id,
+        recordIP:false,
+        serverURLs:''
+      });
+    }
+  }
+  loadValine(init);
 })();
 </script>
 </body>
